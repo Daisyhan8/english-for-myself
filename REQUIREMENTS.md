@@ -24,3 +24,6 @@ PDF、EPUB、TXT、DOCX、HTML、图片；研究 MOBI/AZW3 转换。手写笔、
 - Speaking: A2–B1 estimated（程序默认 B1）
 - Writing: B1
 以上为初始评估而非正式认证；原始答题、分数、错误分析及详细反馈尚未恢复。后续课程更新应结合此基线和最新学习报告，不将估测视为正式成绩。
+
+## Visual theme (confirmed 2026-11-28)
+Warm vintage study journal, cream and coffee colors, user-approved public autumn reading photo as cover and app icon. Preserve learning functions and stored data; no paid services.
