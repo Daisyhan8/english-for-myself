@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "lessons": [
+    {
+      "id": "d16",
+      "title": "A weekly reflection",
+      "cn": "每周回顾",
+      "listening": "This week I practiced English on four evenings. Listening was easier than speaking. Next week I will repeat useful phrases aloud.",
+      "reading": "Progress is not always visible in daily performance. Comparing similar tasks over several weeks can reveal changes in accuracy and confidence.",
+      "speaking": "Describe one improvement and one next step.",
+      "writing": "Write a short reflection on your week.",
+      "words": [
+        {
+          "en": "make progress",
+          "cn": "取得进步"
+        }
+      ]
+    }
+  ]
+}
