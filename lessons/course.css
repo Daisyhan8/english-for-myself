@@ -1,0 +1,9 @@
+.course-intro { padding: 12px; background: #f5ebdd; border: 1px solid #e4d2b8; border-radius: 10px; }
+.course-intro p { margin: 4px 0 0; }
+.course-player { margin: 14px 0; }
+.audio-settings, .audio-actions { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; }
+.audio-settings label { margin: 0; }
+.audio-settings input, .audio-settings select { width: 5.5rem; }
+[data-segment-mark] { border: 2px solid transparent; border-radius: 10px; padding: 6px; }
+[data-segment-mark].is-playing { background: #eadbc5; border-color: #92522f; }
+.voice-link { display: inline-block; background: #76533d; color: white; padding: 10px 16px; border-radius: 9px; text-decoration: none; }

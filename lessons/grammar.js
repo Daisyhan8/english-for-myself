@@ -15,9 +15,9 @@ function decodeGrammar(batches) {
     const [title, flow] = header.split('|');
     const [mistake, translation, production] = transfer.split('|');
     return {
-      title, flow, rules: rules.split('|'), models: models.split('|'), mistake,
+      title, flow: flow.replaceAll('⟶', '→'), rules: rules.split('|'), models: models.split('|'), mistake,
       translation: translation.split('~'), production: production.split('~'),
-      questions: questions.split(';').map(line => {
+      questions: questions.split(/(?<=~[123]);/).map(line => {
         const [prompt, choices, rule] = line.split('~');
         const [answer, distractor] = choices.split('/');
         return {prompt, answer, distractor, rule: Number(rule) - 1};
@@ -183,7 +183,8 @@ function mountQuestion(host, index, number, recall = false) {
   const id = [index, number, recall ? 'recall' : 'form'].join(':');
   const wrap = node('div');
   wrap.className = 'exercise';
-  wrap.append(node('p', '第 ' + (index + 1) + ' 课 · ' + item.prompt));
+  const task = recall ? '替换错误部分：' + item.prompt.replace('___', '[' + item.distractor + ']') : item.prompt;
+  wrap.append(node('p', '第 ' + (index + 1) + ' 课 · ' + task));
   const feedback = node('p');
   feedback.setAttribute('role', 'status');
   const check = input => {
@@ -200,6 +201,7 @@ function mountQuestion(host, index, number, recall = false) {
     const input = node('input');
     input.required = true;
     input.setAttribute('aria-label', '填写空格');
+    if (item.answer === 'Ø' || item.distractor === 'Ø') input.placeholder = '无需填词时输入 Ø';
     const button = node('button', '检查');
     form.append(input, button);
     form.onsubmit = event => {
@@ -233,9 +235,8 @@ function renderPractice() {
   const m = target();
   const lesson = course[day];
   const full = lesson.questions.map((_, i) => [i, false]);
-  for (let i = 0; full.length < 10; i++) full.push([i, true]);
-  for (let i = 0; i < Math.min(3, lesson.questions.length); i++) full.push([i, true]);
-  const unique = Array.from(new Map(full.map(item => [item.join(':'), item])).values());
+  for (let i = 0, n = Math.min(15 - full.length, lesson.questions.length); i < n; i++) full.push([i, true]);
+  const unique = full;
   const count = Math.min(unique.length, m < 30 ? Math.max(2, Math.floor(m / 3)) : 10 + Math.floor((m - 30) / 10));
   const explanation = Math.max(1, Math.round(m * .3));
   const practice = Math.max(2, Math.round(m * .4));
@@ -264,8 +265,15 @@ function render() {
   });
   diagram.append(node('figcaption', '结构图'), flow);
   const examples = node('ol');
-  const sentences = [...lesson.models, ...lesson.questions.map(q => q.prompt.split('（')[0].trim().replace('___', q.answer))];
-  sentences.slice(0, 8).forEach(text => examples.append(words(text, 'li')));
+  const sentences = [...lesson.models, ...lesson.questions.map(q => q.answer.split(' — ').reduce((sentence, answer) => sentence.replace('___', answer === 'Ø' ? '' : answer), q.prompt.split('（')[0].trim()).replace(/ +([.?,])/g, '$1').replace(/^ +/, ''))];
+  sentences.slice(0, 8).forEach(text => {
+    const example = words(text, 'li');
+    const play = node('button', '▶');
+    play.setAttribute('aria-label', '朗读例句：' + text);
+    play.onclick = () => VoiceStudio.speak(text);
+    example.append(' ', play);
+    examples.append(example);
+  });
   $('lesson').replaceChildren(node('h2', 'Day ' + (day + 1) + ' · ' + lesson.title), diagram,
     ...lesson.rules.map(rule => words(rule)), node('h3', '例句'), examples,
     node('h3', '易错点'), words(lesson.mistake));
@@ -286,6 +294,7 @@ $('settings').onsubmit = event => {
 };
 course.forEach(({title}, i) => $('day').add(new Option('Day ' + (i + 1) + ' · ' + title, i)));
 function go(index) {
+  VoiceStudio.stop();
   active = null;
   pointer = null;
   day = index;

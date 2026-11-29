@@ -33,3 +33,20 @@ Warm vintage study journal, cream and coffee colors, user-approved public autumn
 Confirmed: 90-day grammar study is an additional 30 minutes every day, separate from the original 180-day curriculum and its existing study time settings.
 
 Grammar duration is user-adjustable independently for weekdays and weekends (default 30 minutes each), without changing core curriculum settings.
+
+## 全面课程升级（2026-11-30 已确认）
+
+- 以 Raymond Murphy《English Grammar in Use》第五版的 B1–B2 语法分类和教学深度为参考，自编 90 天课程。每课有结构图、详细说明、8–12 个例句、10–15 道专项练习、易错点、翻译和造句及答案解析。
+- 丰富全年前 180 天的听力、口语、阅读和写作教材。按阶段提高语言难度、语速和任务复杂度。为 60 分钟工作日和 180 分钟周末安排不同的学习量，支持自行设定时间。
+- 主课和语法时长独立。语法工作日、周末均额外默认 30 分钟。改变时长时应调整材料、写作目标及分配的练习数量，并保留可选扩展。
+- 保留原站点网址、复古暖色界面、Apple Pencil 批注、单击收藏单词、错题、图书馆、写作批改、学习记录及已有设备数据。课程升级保留固定的主课日 ID 及旧课文入口，旧语法课及其记录由原有数据键打开。
+
+## Voice Studio 与离线音频（2026-11-30 已确认）
+
+- 优先采用免费、许可合规的神经网络语音或已获授权的真人音频。逐步提高语速、复杂度和口音多样性。覆盖日常、商务、电话、访谈、新闻及叙事素材，按不同角色分配不同声音。
+- 语音工作室支持检测设备语音、按美式/英式/澳式选择和试听具体声音、为对话角色设置声音、保存偏好以及管理应用下载。iPad 和 iPhone 的增强及高级系统声音由系统设置下载或移除。网页仅能使用系统暴露给浏览器的声音。
+- 课程播放器支持 0.5–2.0 倍保调播放、全文及逐句播放、暂停与继续、跟读录音回放、单句或范围循环、循环次数、句间停顿、播放句高亮及默认隐藏原文。提供单词和例句发音。
+- 离线音频支持按天、七天、30 天阶段或全部选择。显示打包大小、处理进度和浏览器提供的存储空间估计。六课共用一个 MP3。已下载的文件放在独立缓存，更新 App 壳时保留。缓存缺失时提示并尝试设备可用的系统语音。网页缓存受系统存储策略约束。
+- 听力与口语训练共用预生成的美式/英式多角色语料。澳式、阅读和写作参考、语法例句、词汇及图书馆文档采用设备端语音，质量视已装声音与浏览器支持而定。
+- 优先采用同源静态 MP3，避免把神经模型安装到手机上或请求实时音频服务。原始文本由本项目编写。预生成音频使用 Kokoro-82M v1.0，不含教材录音或付费 API。模型及构建依赖不在网页运行。参见 [Kokoro 模型卡](https://huggingface.co/hexgrad/Kokoro-82M) 和 [ONNX 模型发布](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0)。
+- 保持 GitHub Pages 现有地址，优先适配 iOS Safari 和添加到主屏幕的 PWA。在报告中分开标明实测设备、浏览器模拟、离线缓存测试和未实测项。付费服务须先确认；公开仓库禁止提交密钥。

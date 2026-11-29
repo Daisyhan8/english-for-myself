@@ -1,1 +1,37 @@
-const CACHE='efm-v4-reading-ink';const ASSETS=['./','./index.html','./curriculum.js','./assessments.js','./app.js','./manifest.json','./journal-icon.png','./cover.jpg','./library.html'];self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('efm-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));self.addEventListener('fetch',e=>{if(e.request.method==='GET'&&new URL(e.request.url).origin===self.location.origin)e.respondWith(fetch(e.request).catch(()=>caches.open(CACHE).then(c=>c.match(e.request)).then(r=>r||(e.request.mode==='navigate'?caches.open(CACHE).then(c=>c.match('./index.html')):Response.error()))))});
+const SHELL = 'efm-shell-courses-v1';
+const AUDIO = 'efm-audio-neural-v1';
+const ASSETS = [
+  './', 'index.html', 'curriculum.js', 'assessments.js', 'app.js', 'manifest.json',
+  'journal-icon.png', 'icon192.png', 'cover.jpg', 'library.html', 'writing.html',
+  'grammar.html', 'grammar-archive.html', 'voice.html', 'audio/index.js',
+  'lessons/core.js', 'lessons/core-cases.js', 'lessons/core-readers.js', 'lessons/core-checks.js', 'lessons/core-ui.js', 'lessons/course.css',
+  'lessons/grammar.js', 'lessons/grammar-01.js', 'lessons/grammar-02.js',
+  'lessons/grammar-03.js', 'lessons/grammar-04.js', 'lessons/studio.css',
+  'lessons/voice.js', 'lessons/voice-settings.js'
+];
+
+self.addEventListener('install', event => {
+  event.waitUntil(caches.open(SHELL).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting()));
+});
+self.addEventListener('activate', event => {
+  event.waitUntil(caches.keys().then(keys => Promise.all(keys
+    .filter(key => key.startsWith('efm-') && !key.startsWith('efm-audio-') && key !== SHELL)
+    .map(key => caches.delete(key)))).then(() => self.clients.claim()));
+});
+self.addEventListener('fetch', event => {
+  const url = new URL(event.request.url);
+  if (event.request.method !== 'GET' || url.origin !== self.location.origin) return;
+  // The player turns downloaded responses into object URLs for offline seeking.
+  if (url.pathname.endsWith('.mp3')) {
+    if (!event.request.headers.has('Range') && event.request.cache !== 'no-store') {
+      event.respondWith(caches.open(AUDIO).then(cache => cache.match(event.request))
+        .then(response => response || fetch(event.request)));
+    }
+    return;
+  }
+  event.respondWith(fetch(event.request).catch(async () => {
+    const cache = await caches.open(SHELL);
+    return await cache.match(event.request, {ignoreSearch: true})
+      || (event.request.mode === 'navigate' ? await cache.match('./index.html') : Response.error());
+  }));
+});

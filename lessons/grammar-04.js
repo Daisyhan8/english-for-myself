@@ -23,18 +23,6 @@ She gave us a tour.|She sent the photo to me.|I bought a jacket for my sister.|H
 Could you send ___ to me?~it/it me~1;We made lunch ___ the guests.~for/to~2;Can you explain the rule ___ me?~to/with to~3;They offered ___ a seat.~us/to us a seat~1;I bought this scarf ___ her.~for/to~2
 She explained me the rule. → She explained the rule to me.|你能把它寄给我，并给同事做一份副本吗？~Could you send it to me and make a copy for my colleague?|描述转交物品和替别人准备物品。~I gave the keys to Leo. I made coffee for his colleague.
 
-现在时里有状态也有动作|词义先决定时态 → see 见到 / 会见 → taste 有味道 / 尝
-see 表示感知可用 can see 或一般时，表示安排会面则可用进行时。|taste、smell、feel 表示感觉性质时常作系动词，接形容词；主动品尝或闻可以用进行时。|be + -ing 可形容暂时行为，如 You're being unfair，普通属性用 be 加形容词。
-I can see the label from here.|We're seeing the architect tomorrow.|The sauce tastes salty.|You're being very patient today.
-The cloth ___ soft to the touch.~feels/feels softly~2;I ___ the dentist tomorrow. It's booked.~am seeing/am see~1;You're ___ unusually quiet today.~being/been~3;She is ___ the soup to check the salt.~tasting/touched taste~2;From here I ___ two buses.~can see/am see~1
-The soup tastes well.（指味道好）→ The soup tastes good.|她正在闻花，花闻起来很香。~She's smelling the flowers. They smell lovely.|用一个感官动词写性质和主动行为各一句。~The tea tastes bitter. I'm tasting the new blend.
-
-have、have got 与 have to|有 have/have got → 活动 have + 名词 → 义务 have to
-表示现在拥有时，I've got a key 与 I have a key 都可。疑问可说 Have you got…? 或 Do you have…?。|have lunch、have a look 等为活动，可用进行时；have got 通常不用于这类活动。|过去拥有用 had 或 didn't have。have to 表示必要，不同于 have 后直接接物品。
-I've got two spare pens.|Do you have a key?|We're having breakfast.|I didn't have enough time yesterday.
-Have you ___ a charger?~got/get~1;We're ___ lunch now.~having/have got~2;I didn't ___ a lock then.~have/have got~3;___ you have any paper?~Do/Have do~1;Tomorrow I'll ___ to leave early.~have/has~3
-Do you have got a pen? → Do you have a pen?|你有备用钥匙吗？我现在得离开。~Have you got a spare key? I have to leave now.|写出拥有、正在做的事和义务。~I've got a key. I'm having lunch. I have to go in ten minutes.
-
 can 和 may 的语用区别|能力 can → 普遍可能 can → 一次不确定 may/might
 can 可写一般存在的可能性，尤其在说明某种情况有时会发生时。|may/might/could 常推测一次具体的未知情况。对方问 Where is it? 时，多说 It might be upstairs。|may 也可正式表示允许，may not 无上下文可能表示不允许或可能不发生。
 It can get windy on this bridge.|It might rain this evening.|You may leave after the bell.|The supplier may not reply today.
@@ -64,12 +52,6 @@ We're suppose to sign in. → We're supposed to sign in.|我刚要出门，快�
 It is reported that the road is closed.|The tower is believed to be over a century old.|The driver is said to have left early.|According to the notice, the repair starts tomorrow.
 It is reported ___ two routes are closed.~that/to be two routes~1;The building is believed ___ empty.~to be/be~2;According ___ the notice, the site is closed.~to/with~3;The document is thought to have ___ lost.~been/being~2;It was announced ___ the event would move online.~that/to it~1
 The tower is believed that it is old. → The tower is believed to be old.|据报道，渡轮比预定时间提前离开了。~The ferry is reported to have left early.|用两种结构表达一条未独立核实的消息。~It is reported that the bridge is closed. The bridge is reported to be closed.
-
-常见短答与口语省略|问题中的助动词 → 简短回应 → 避免省略承载关键信息的词
-yes/no 短答采用原问句所需助动词。肯定短答通常不用主语与 be/have 的缩写。|答 Shall we…? 可以用 Let's；回应提议可用 That would be great 等完整反应。|非正式语境可写 Coming?、Ready? 等省略式。工作确认中关键时间、数量和对象宜说全。
-Has Jo replied? Yes, she has.|Are you ready? Yes, I am.|Shall we take a break? Yes, let's.|Coming with us?
-Have they called? Yes, they ___.~have/they've~1;Are you sure? Yes, ___.~I am/I'm~1;Shall we begin? Yes, ___.~let's/shall us~2;A quick chat between friends: ___ with us?~Coming/Come are~3;Did Ria sign? Yes, she ___.~did/does~1
-Yes, I'm. → Yes, I am.|你核对编号了吗？是的，核对了。~Did you check the number? Yes, I did.|给两个工作问题配上完整短答。~Can you send it today? Yes, I can. Is the address correct? Yes, it is.
 
 名词短语的限定顺序|中心名词 → 数量 / 所属 → 描述 → 用途
 限定词确立指称，如 my、the、these。普通情况下不在同一位置堆叠 the 和 my。|多个形容词常按评价、大小、年龄、颜色、材料排列。为清晰可以把一部分信息放到后面的短语。|名词可前置说明用途，如 a coffee cup。复合结构里这种前置名词常用单数，但有习惯例外。
