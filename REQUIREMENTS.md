@@ -27,3 +27,7 @@ PDF、EPUB、TXT、DOCX、HTML、图片；研究 MOBI/AZW3 转换。手写笔、
 
 ## Visual theme (confirmed 2026-11-28)
 Warm vintage study journal, cream and coffee colors, user-approved public autumn reading photo as cover and app icon. Preserve learning functions and stored data; no paid services.
+
+
+## Grammar Studio study time
+Confirmed: 90-day grammar study is an additional 30 minutes every day, separate from the original 180-day curriculum and its existing study time settings.
