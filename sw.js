@@ -1,7 +1,7 @@
-const SHELL = 'efm-shell-courses-v1';
+const SHELL = 'efm-shell-courses-v2';
 const AUDIO = 'efm-audio-neural-v1';
 const ASSETS = [
-  './', 'index.html', 'curriculum.js', 'assessments.js', 'app.js', 'manifest.json',
+  './', 'index.html', 'assessments.js', 'app.js', 'manifest.json',
   'journal-icon.png', 'icon192.png', 'cover.jpg', 'library.html', 'writing.html',
   'grammar.html', 'grammar-archive.html', 'voice.html', 'audio/index.js',
   'lessons/core.js', 'lessons/core-cases.js', 'lessons/core-readers.js', 'lessons/core-checks.js', 'lessons/core-ui.js', 'lessons/course.css',
