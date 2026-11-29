@@ -31,3 +31,5 @@ Warm vintage study journal, cream and coffee colors, user-approved public autumn
 
 ## Grammar Studio study time
 Confirmed: 90-day grammar study is an additional 30 minutes every day, separate from the original 180-day curriculum and its existing study time settings.
+
+Grammar duration is user-adjustable independently for weekdays and weekends (default 30 minutes each), without changing core curriculum settings.
