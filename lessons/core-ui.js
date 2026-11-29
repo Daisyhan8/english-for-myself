@@ -93,18 +93,21 @@ function soundControls(item) {
 
 function courseMarkup(item, skill) {
   const minutes = distributeCore(coreTarget())[skill];
+  const planned = dailyStudyPlan().plan[skill];
   const extension = minutes >= 28;
   const advanced = item.phase >= 3;
   const heading = `<div class="course-intro"><strong>${esc(item.title)}</strong>
-    <p>${phaseLabels[item.phase]} · ${minutes} min · ${esc(item.focus.task)}</p></div>`;
+    <p>${phaseLabels[item.phase]} · 今日建议 ${planned} min · ${esc(item.focus.task)}</p></div>`;
   const source = text => esc(text);
   const materials = item.reading.map((text, i) => {
-    const block = readingMarkup(text, 'course-' + item.id + '-reading-' + i);
+    const key = 'course-' + item.id + '-reading-' + i;
+    const block = readingMarkup(text, key) + recitationReadingFavorite(key, item.title + ' · ' + (i+1));
     return i < assignedCount(minutes, 1, item.reading.length, 8) ? block
       : reference(tr('拓展材料', 'Additional source') + ' ' + (i + 1), block);
   }).join('');
   const extendedText = globalThis.coreReaders[item.group];
-  const extendedReading = readingMarkup(extendedText, 'course-' + item.id + '-reader');
+  const extensionKey = 'course-' + item.id + '-reader';
+  const extendedReading = readingMarkup(extendedText, extensionKey) + recitationReadingFavorite(extensionKey, item.title + ' · 拓展');
   const reader = extension ? extendedReading : reference('拓展阅读 / Parallel reading', extendedReading);
   const [question, answer] = globalThis.coreChecks[item.group][item.position];
   const evidence = '<p>' + esc(question) + '</p>' + reference('参考答案 / Check your answer', '<p>' + esc(answer) + '</p>');

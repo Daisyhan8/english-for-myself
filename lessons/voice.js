@@ -104,8 +104,8 @@ globalThis.VoiceStudio = (() => {
     return blob;
   }
 
-  function installPlayer(host, lesson) {
-    const pack = catalog()[lesson.group];
+  function installPlayer(host, lesson, options = {}) {
+    const pack = Object.hasOwn(options, 'pack') ? options.pack : catalog()[lesson.group];
     const timing = pack?.timing[lesson.id];
     const status = host.querySelector('[data-player-status]');
     const from = host.querySelector('[data-loop-from]');
@@ -135,7 +135,8 @@ globalThis.VoiceStudio = (() => {
     speed.value = p.speed;
     gap.value = p.pause;
     repeats.value = p.repeats;
-    const settings = () => ({...preferences(), speed: Number(speed.value), pause: Number(gap.value)});
+    const settings = () => ({...preferences(), ...(options.accent ? {accent: options.accent, voice: '', roles: []} : {}),
+      speed: Number(speed.value), pause: Number(gap.value)});
     [speed, gap, repeats].forEach(control => control.onchange = () => {
       if (!control.reportValidity()) return;
       configure({speed: Number(speed.value), pause: Number(gap.value), repeats: Number(repeats.value)});
@@ -292,7 +293,7 @@ globalThis.VoiceStudio = (() => {
       active = true;
       positioned = false;
       failure = '';
-      system = settings().source === 'device' || !timing;
+      system = (!options.forceNeural && settings().source === 'device') || !timing;
       if (!timing && settings().source !== 'device') failure = '此课暂无预生成音频。';
       playSegment(id);
     }

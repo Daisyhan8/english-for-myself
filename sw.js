@@ -1,4 +1,4 @@
-const SHELL = 'efm-shell-courses-v2';
+const SHELL = 'efm-shell-courses-v3';
 const AUDIO = 'efm-audio-neural-v1';
 const ASSETS = [
   './', 'index.html', 'assessments.js', 'app.js', 'manifest.json',
@@ -7,7 +7,8 @@ const ASSETS = [
   'lessons/core.js', 'lessons/core-cases.js', 'lessons/core-readers.js', 'lessons/core-checks.js', 'lessons/core-ui.js', 'lessons/course.css',
   'lessons/grammar.js', 'lessons/grammar-01.js', 'lessons/grammar-02.js',
   'lessons/grammar-03.js', 'lessons/grammar-04.js', 'lessons/studio.css',
-  'lessons/voice.js', 'lessons/voice-settings.js'
+  'recitation/store.js', 'recitation/learning.js', 'recitation/content.js',
+  'recitation/audio-index.js', 'recitation/ui.js', 'recitation/style.css', 'lessons/voice.js', 'lessons/voice-settings.js'
 ];
 
 self.addEventListener('install', event => {
