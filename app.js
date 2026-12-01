@@ -5,8 +5,180 @@ const initial=()=>({extra:[],done:{},notes:{},words:{},logs:[],tests:{},lang:'zh
 async function record(){try{if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder)throw Error('HTTPS required');stream=await navigator.mediaDevices.getUserMedia({audio:true});chunks=[];rec=new MediaRecorder(stream);rec.ondataavailable=e=>chunks.push(e.data);rec.onstop=()=>{const b=new Blob(chunks,{type:rec.mimeType});if(currentAudio)URL.revokeObjectURL(currentAudio);currentAudio=URL.createObjectURL(b);recordingName='EFM-'+lesson().id+(rec.mimeType.includes('mp4')?'.m4a':'.webm');if($('audio')){$('audio').src=currentAudio;$('audioDownload').href=currentAudio;$('audioDownload').download=recordingName}stream.getTracks().forEach(t=>t.stop())};rec.start();$('recStatus').textContent='Recording…'}catch(e){alert(e.message)}}function stopRec(){if(rec?.state==='recording'){rec.stop();$('recStatus').textContent='Stopped'}}
 function grade(k,i,j){const q=lesson().questions.filter(x=>x.skill===k)[i];s.scores??={};s.scores[lesson().id+'-'+k+'-'+i]=j===q.answer;save();render()}function recommend(k){const vals=Object.entries(s.scores||{}).filter(([id])=>id.includes('-'+k+'-')).slice(-10).map(x=>x[1]);if(vals.length<5)return 'Need 5 answers / 至少5题';const r=vals.filter(Boolean).length/vals.length;return r>=.9?'Try harder material / 尝试提高难度':r>=.75?'Maintain / 保持':r>=.6?'Extra practice / 专项练习':'Try easier material / 降低难度'}
 let readingObservers=[];
-function readingMarkup(t,k=lesson().id+'-reading'){return '<div class="inkUnit" data-ink-key="'+esc(k)+'">'+'<div style="margin:8px 0"><small>手写模式：直接在文章上画；阅读模式：点击单词</small><br><button id="readingMode">开启手写批注 ✎</button><input id="readingColor" type="color" value="#92522f" aria-label="笔颜色"><select id="readingWidth"><option value="2">细笔</option><option value="5">粗笔</option><option value="12">宽笔</option></select><button id="readingUndo">撤销</button><button id="readingClear">清除批注</button></div><div id="readingPaper" style="position:relative;touch-action:pan-y;background:#fffaf1;padding:16px;border:1px solid #e4d2b8;border-radius:8px"><p style="margin:0;line-height:2.1;white-space:pre-wrap;overflow-wrap:anywhere">'+String(t??'').split(/([A-Za-z]+(?:['’-][A-Za-z]+)*)/g).map(x=>/^[A-Za-z]+(?:['’-][A-Za-z]+)*$/.test(x)?'<span data-reading-word="'+esc(x)+'" style="cursor:pointer">'+esc(x)+'</span>':esc(x)).join('')+'</p><canvas id="readingInk" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas></div><div id="readingWordBox" hidden style="padding:10px;background:#eadbc5;border-radius:8px"><strong id="readingChosen"></strong> <input id="readingMeaning" placeholder="中文释义（可选）"><button id="readingAdd">加入单词表</button><button id="readingClose">关闭</button><small id="readingStatus"></small></div></div>'}
-function mountReading(){for(const o of readingObservers)o.disconnect();readingObservers=[];document.querySelectorAll('.inkUnit').forEach(mountInk)}function mountInk(unit){const $=id=>unit.querySelector('[id="'+id+'"]');const paper=$('readingPaper');if(!paper)return;for(const el of paper.querySelectorAll('[data-reading-word]'))if(Object.keys(s.words).some(k=>k.toLowerCase()===el.dataset.readingWord.toLowerCase())){el.style.background='#eadbc5';el.title='已收藏'}const canvas=$('readingInk'),ctx=canvas.getContext('2d'),key=unit.dataset.inkKey; s.readingInk??={};let strokes=s.readingInk[key]||(key===lesson().id+'-reading'?s.readingInk[lesson().id]:null)||[],active=null,pid=null,selected='',lastPen=0,inkMode=false; $('readingMode').onclick=()=>{inkMode=!inkMode;canvas.style.pointerEvents=inkMode?'auto':'none';canvas.style.touchAction=inkMode?'none':'auto';paper.style.touchAction=inkMode?'none':'pan-y';paper.style.userSelect=inkMode?'none':'auto';paper.style.webkitUserSelect=inkMode?'none':'auto';$('readingMode').textContent=inkMode?'退出手写 · 返回阅读':'开启手写批注 ✎'};function paint(){ctx.clearRect(0,0,canvas.width,canvas.height);for(const a of [...strokes,...(active?[active]:[])]){ctx.strokeStyle=a.color;ctx.lineWidth=a.width*devicePixelRatio;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();a.points.forEach(([x,y],i)=>i?ctx.lineTo(x*canvas.width,y*canvas.height):ctx.moveTo(x*canvas.width,y*canvas.height));if(a.points.length===1)ctx.lineTo(a.points[0][0]*canvas.width+.1,a.points[0][1]*canvas.height+.1);ctx.stroke()}}function resize(){canvas.width=Math.max(1,Math.round(paper.clientWidth*devicePixelRatio));canvas.height=Math.max(1,Math.round(paper.clientHeight*devicePixelRatio));paint()}function point(e){const r=canvas.getBoundingClientRect();return [(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]}function persist(){s.readingInk[key]=strokes;save();paint()}paper.onpointerdown=e=>{if((!inkMode&&e.pointerType!=='pen')||active)return;e.preventDefault();pid=e.pointerId;paper.setPointerCapture(pid);active={color:$('readingColor').value,width:Number($('readingWidth').value),points:[point(e)]};paint()};paper.onpointermove=e=>{if(active&&e.pointerId===pid){active.points.push(point(e));paint()}};paper.onpointerup=paper.onpointercancel=e=>{if(active&&e.pointerId===pid){strokes.push(active);active=null;pid=null;lastPen=Date.now();persist()}};paper.onclick=e=>{if(inkMode||e.pointerType==='pen'||Date.now()-lastPen<350)return;const el=e.target.closest('[data-reading-word]');if(!el)return;selected=el.dataset.readingWord.toLowerCase();$('readingChosen').textContent=selected;$('readingMeaning').value=activeWords().find(w=>w.en.toLowerCase()===selected)?.cn||'';$('readingStatus').textContent='';$('readingAdd').click();el.style.background='#eadbc5';el.title='已收藏';$('readingWordBox').hidden=true};$('readingClose').onclick=()=>$('readingWordBox').hidden=true;$('readingAdd').onclick=()=>{if(!selected)return;if(Object.keys(s.words).some(k=>k.toLowerCase()===selected)){$('readingStatus').textContent='已存在';return}Object.defineProperty(s.words,selected,{value:{en:selected,cn:$('readingMeaning').value.trim(),stage:0,due:Date.now(),source:key},enumerable:true,writable:true,configurable:true});save();$('readingStatus').textContent='已加入单词表'};$('readingUndo').onclick=()=>{strokes.pop();persist()};$('readingClear').onclick=()=>{if(confirm('清除本课阅读批注？')){strokes=[];persist()}};const observer=new ResizeObserver(resize);readingObservers.push(observer);observer.observe(paper);resize()}
+function readingMarkup(text, key = lesson().id + '-reading') {
+  const longPress = page === 'lesson' || page === 'recitation';
+  const words = String(text ?? '').split(/([A-Za-z]+(?:['’-][A-Za-z]+)*)/g);
+  const wordStyle = longPress
+    ? 'cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none'
+    : 'cursor:pointer';
+  return `<div class="inkUnit" data-ink-key="${esc(key)}" data-word-gesture="${longPress ? 'hold' : 'tap'}">
+    <div style="margin:8px 0">
+      <small>手写模式：直接在文章上画；阅读模式：${longPress ? '长按英文单词加入词汇' : '点击单词'}</small><br>
+      <button id="readingMode">开启手写批注 ✎</button>
+      <input id="readingColor" type="color" value="#92522f" aria-label="笔颜色">
+      <select id="readingWidth"><option value="2">细笔</option><option value="5">粗笔</option><option value="12">宽笔</option></select>
+      <button id="readingUndo">撤销</button><button id="readingClear">清除批注</button>
+      <small data-word-status role="status"></small>
+    </div>
+    <div id="readingPaper" style="position:relative;touch-action:pan-y;background:#fffaf1;padding:16px;border:1px solid #e4d2b8;border-radius:8px">
+      <p style="margin:0;line-height:2.1;white-space:pre-wrap;overflow-wrap:anywhere">${words.map(word =>
+        /^[A-Za-z]+(?:['’-][A-Za-z]+)*$/.test(word)
+          ? `<span data-reading-word="${esc(word)}" style="${wordStyle}">${esc(word)}</span>`
+          : esc(word)).join('')}</p>
+      <canvas id="readingInk" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas>
+    </div>
+  </div>`;
+}
+
+function mountReading() {
+  for (const observer of readingObservers) observer.disconnect();
+  readingObservers = [];
+  document.querySelectorAll('.inkUnit').forEach(mountInk);
+}
+
+function mountInk(unit) {
+  const $ = id => unit.querySelector('[id="' + id + '"]');
+  const paper = $('readingPaper');
+  if (!paper) return;
+  const key = unit.dataset.inkKey;
+  const longPress = unit.dataset.wordGesture === 'hold';
+  const status = unit.querySelector('[data-word-status]');
+  const knownWord = word => Object.keys(s.words).some(saved => saved.toLowerCase() === word);
+  function highlight(element) {
+    element.style.background = '#eadbc5';
+    element.title = '已收藏';
+  }
+  for (const element of paper.querySelectorAll('[data-reading-word]')) {
+    if (knownWord(element.dataset.readingWord.toLowerCase())) highlight(element);
+  }
+  function collectWord(element) {
+    const word = element.dataset.readingWord.toLowerCase();
+    const exists = knownWord(word);
+    if (!exists) {
+      const meaning = activeWords().find(entry => entry.en.toLowerCase() === word)?.cn || '';
+      Object.defineProperty(s.words, word, {
+        value: {en: word, cn: meaning.trim(), stage: 0, due: Date.now(), source: key},
+        enumerable: true, writable: true, configurable: true
+      });
+      save();
+    }
+    highlight(element);
+    status.textContent = (exists ? '已收藏：' : '已加入词汇：') + word;
+  }
+
+  const canvas = $('readingInk'), ctx = canvas.getContext('2d');
+  s.readingInk ??= {};
+  const strokes = s.readingInk[key] || (key === lesson().id + '-reading' ? s.readingInk[lesson().id] : null) || [];
+  let active = null, penPointer = null, lastPen = 0, inkMode = false;
+  let hold = null;
+  function cancelHold() {
+    clearTimeout(hold?.timer);
+    hold = null;
+  }
+  $('readingMode').onclick = () => {
+    cancelHold();
+    inkMode = !inkMode;
+    canvas.style.pointerEvents = inkMode ? 'auto' : 'none';
+    canvas.style.touchAction = inkMode ? 'none' : 'auto';
+    paper.style.touchAction = inkMode ? 'none' : 'pan-y';
+    paper.style.userSelect = inkMode ? 'none' : 'auto';
+    paper.style.webkitUserSelect = inkMode ? 'none' : 'auto';
+    $('readingMode').textContent = inkMode ? '退出手写 · 返回阅读' : '开启手写批注 ✎';
+  };
+  function paint() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (const stroke of [...strokes, ...(active ? [active] : [])]) {
+      ctx.strokeStyle = stroke.color;
+      ctx.lineWidth = stroke.width * devicePixelRatio;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      stroke.points.forEach(([x, y], i) => i ? ctx.lineTo(x * canvas.width, y * canvas.height) : ctx.moveTo(x * canvas.width, y * canvas.height));
+      if (stroke.points.length === 1) {
+        const [x, y] = stroke.points[0];
+        ctx.lineTo(x * canvas.width + .1, y * canvas.height + .1);
+      }
+      ctx.stroke();
+    }
+  }
+  function resize() {
+    canvas.width = Math.max(1, Math.round(paper.clientWidth * devicePixelRatio));
+    canvas.height = Math.max(1, Math.round(paper.clientHeight * devicePixelRatio));
+    paint();
+  }
+  function point(event) {
+    const rect = canvas.getBoundingClientRect();
+    return [(event.clientX - rect.left) / rect.width, (event.clientY - rect.top) / rect.height];
+  }
+  function persist() {
+    s.readingInk[key] = strokes;
+    save();
+    paint();
+  }
+  paper.onpointerdown = event => {
+    if (!inkMode && event.pointerType !== 'pen') {
+      if (!longPress) return;
+      cancelHold();
+      if (!event.isPrimary || event.button !== 0) return;
+      const element = event.target.closest('[data-reading-word]');
+      if (!element) return;
+      hold = {
+        id: event.pointerId, x: event.clientX, y: event.clientY,
+        timer: setTimeout(() => {
+          hold = null;
+          if (element.isConnected) collectWord(element);
+        }, 500)
+      };
+      return;
+    }
+    cancelHold();
+    if (active) return;
+    event.preventDefault();
+    penPointer = event.pointerId;
+    paper.setPointerCapture(penPointer);
+    active = {color: $('readingColor').value, width: Number($('readingWidth').value), points: [point(event)]};
+    paint();
+  };
+  paper.onpointermove = event => {
+    if (hold?.id === event.pointerId && Math.hypot(event.clientX - hold.x, event.clientY - hold.y) > 10) cancelHold();
+    if (active && event.pointerId === penPointer) {
+      active.points.push(point(event));
+      paint();
+    }
+  };
+  paper.onpointerup = paper.onpointercancel = event => {
+    if (hold?.id === event.pointerId) cancelHold();
+    if (active && event.pointerId === penPointer) {
+      strokes.push(active);
+      active = null;
+      penPointer = null;
+      lastPen = Date.now();
+      persist();
+    }
+  };
+  paper.onpointerleave = paper.onlostpointercapture = event => {
+    if (hold?.id === event.pointerId) cancelHold();
+  };
+  if (longPress) {
+    paper.oncontextmenu = event => {
+      if (event.target.closest('[data-reading-word]')) event.preventDefault();
+    };
+  } else {
+    paper.onclick = event => {
+      if (inkMode || event.pointerType === 'pen' || Date.now() - lastPen < 350) return;
+      const element = event.target.closest('[data-reading-word]');
+      if (element) collectWord(element);
+    };
+  }
+  $('readingUndo').onclick = () => { strokes.pop(); persist(); };
+  $('readingClear').onclick = () => {
+    if (confirm('清除本课阅读批注？')) { strokes.length = 0; persist(); }
+  };
+  const observer = new ResizeObserver(resize);
+  readingObservers.push(observer);
+  observer.observe(paper);
+  resize();
+}
 
 function render(){document.querySelector('[data-course-player]')?.dispatchEvent(new Event('course-player-dispose'));const l=lesson(), count=Object.keys(s.done).filter(k=>s.done[k]).length, mins=s.logs.filter(x=>x.date===today()).reduce((a,b)=>a+b.minutes,0);$('hero').innerHTML=`${tr('已完成','Completed')} ${count}/180 · ${tr('今日','Today')} ${mins}/${goal()} min <progress max="180" value="${count}"></progress>`;$('nav').innerHTML=[['home','首页','Home'],['lesson','课程','Lessons'],['words','词汇','Words'],['tests','检验','Tests'],['progress','成长','Journey'],['update','更新','Update'],['settings','设置','Settings']].map(([p,a,b])=>btn(tr(a,b),`go('${p}')`,page!==p)).join('');let h='';
 if(page==='home'){const {plan,minutes}=dailyStudyPlan();h=`<section><h2>${tr('今日学习','Today’s learning')}</h2><h3>${esc(l.title)} · ${esc(l.cn||'')}</h3><div class="grid">${[['listening','听力',15],['speaking','口语',15],['reading','阅读',15],['writing','写作',10]].map(([k,n,m])=>`<div class="tile">${tr(n,k)} · ${esc(s.level[k])}<br>${plan[k]} min<br>${btn(tr('开始','Start'),`skill='${k}';go('lesson')`)}</div>`).join('')}</div>${btn(tr('词汇复习 ','Words ')+plan.words+' min',"go('words')")} ${btn('背诵训练 · '+minutes+' min','openRecitation()')} <button data-rec-library>个人背诵库</button></section><section><h3>${tr('周末拓展','Weekend extension')}</h3><p>今日主课共 ${goal()} 分钟。语法在语法工作室单独计时。</p>${btn(tr('记录额外学习时间','Log extra minutes'),"log(Number(prompt('Minutes / 分钟'))) ")}</section>`}

@@ -1,4 +1,4 @@
-const SHELL = 'efm-shell-courses-v3';
+const SHELL = 'efm-shell-courses-v4';
 const AUDIO = 'efm-audio-neural-v1';
 const ASSETS = [
   './', 'index.html', 'assessments.js', 'app.js', 'manifest.json',
